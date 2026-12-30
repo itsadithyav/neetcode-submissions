@@ -8,79 +8,18 @@
 
 [NeetCode.io](https://neetcode.io) is a coding interview preparation platform featuring curated problems, video solutions, and an in-browser code editor. This repository is automatically populated with your accepted (or all) solutions using the **GitHub Sync** feature.
 
----
-
-## How GitHub Sync works
-
-1. **Connect your GitHub account** on [neetcode.io/profile/github](https://neetcode.io/profile/github).
-2. **Auto-commit** — every time you submit a solution on NeetCode, it is pushed here automatically (configurable by status).
-3. **Bulk Sync** — push all your past solutions at once from the GitHub settings page.
-4. **Manual sync** — from the submission history panel on any problem page, sync or remove individual submissions.
-
----
-
-## Repository structure
-
-Solutions are organized by topic folder, then problem ID. Each submission is stored as a separate file:
-
-```
-<topic-folder>/
-  <problem-id>/
-    submission-0.<ext>   ← first submission
-    submission-1.<ext>   ← second submission
-    ...
-```
-
-**Example:**
-```
-Data Structures & Algorithms/two-integer-sum/submission-0.py
-Data Structures & Algorithms/binary-search/submission-0.ts
-Python For Beginners/python-hello-world/submission-0.py
-```
-
----
-
-## Supported languages
-
-| Language | Extension |
-|---|---|
-| Python | `.py` |
-| JavaScript | `.js` |
-| TypeScript | `.ts` |
-| Java | `.java` |
-| C++ | `.cpp` |
-| C# | `.cs` |
-| Go | `.go` |
-| Rust | `.rs` |
-| Kotlin | `.kt` |
-| Swift | `.swift` |
-| SQL | `.sql` |
-
----
-
-## Settings
-
-Manage your sync preferences at [neetcode.io/profile/github](https://neetcode.io/profile/github):
-
-- **Auto-commit toggle** — enable or disable automatic commits on submission
-- **Status filter** — sync all submissions or accepted only
-- **Rename repository** — rename this repo or start fresh with a new one
-- **Bulk Sync** — push all past solutions at once (rate-limited)
-
----
-
 ## Topics & Submissions Index
 
 ### 1. Summary
 
 | Metric | Value |
 |---|---|
-| **Total Scanned Submission Files** | 31 |
-| **Unique Problems** | 14 |
+| **Total Scanned Submission Files** | 36 |
+| **Unique Problems** | 18 |
 | **Total Custom Buckets** | 8 |
-| **Language Breakdown** | Java (`.java`): 31 files (100%) |
+| **Language Breakdown** | Java (`.java`): 36 files (100%) |
 
-> **Deduplication note:** Each of the 14 unique problem directories under `Data Structures & Algorithms/` is assigned to one primary custom topic bucket (ordered from basic to advanced) so unique problem counts (`14`) and submission counts (`31`) sum cleanly without double-counting. Cross-cutting techniques used in individual submissions (e.g., `Hashing` in early submissions of cycle-detection problems) are noted per submission.
+> **Deduplication note:** Each of the 18 unique problem directories under `Data Structures & Algorithms/` is assigned to one primary custom topic bucket (ordered from basic to advanced) so unique problem counts (`18`) and submission counts (`36`) sum cleanly without double-counting. Cross-cutting techniques used in individual submissions (e.g., `Hashing` in early submissions of cycle-detection problems, or `Stack` in `Add Two Numbers II`) are noted per submission.
 
 ---
 
@@ -93,10 +32,10 @@ Manage your sync preferences at [neetcode.io/profile/github](https://neetcode.io
 | 3. Two Pointers (Strings) | 1 | 4 | Two Pointers, Strings |
 | 4. Sliding Window | 3 | 6 | Sliding Window, Arrays, Strings, Hashing, Two Pointers |
 | 5. Stack | 1 | 1 | Stack (`ArrayDeque`), Strings |
-| 6. Linked List | 3 | 3 | Linked List, Two Pointers, Fast & Slow Pointers |
+| 6. Linked List | 7 | 8 | Linked List, Two Pointers, Fast & Slow Pointers, Stack, Math |
 | 7. Fast & Slow Pointers (Cycle Detection & Math) | 2 | 5 | Fast & Slow Pointers, Hashing (`HashSet`), Math |
 | 8. Sorting & Intervals | 1 | 4 | Sorting (`Arrays.sort`), Intervals, Stack |
-| **Total** | **14** | **31** | — |
+| **Total** | **18** | **36** | — |
 
 ---
 
@@ -162,11 +101,24 @@ Manage your sync preferences at [neetcode.io/profile/github](https://neetcode.io
 ##### LC 206 | NC unverified (NC 150 & 250 — `reverse-a-linked-list`) | Reverse Linked List
 - `submission-0.java` | Time: `O(n)` | Space: `O(1)` | Iterative in-place pointer reversal (`prev`, `curr`, `next`), avoiding `O(n)` JVM call-stack frames from recursion. | `Data Structures & Algorithms/reverse-a-linked-list/submission-0.java`
 
+##### LC 876 | NC unverified (outside NC 150 — `middle-of-the-linked-list`) | Middle of the Linked List
+- `submission-0.java` | Time: `O(n)` | Space: `O(1)` | Fast & slow pointers (`slow` moves 1 step, `fast` moves 2 steps while `fast != null && fast.next != null`), naturally returning the second middle node on even-length lists. | `Data Structures & Algorithms/middle-of-the-linked-list/submission-0.java`
+
 ##### LC 21 | NC unverified (NC 150 & 250 — `merge-two-sorted-linked-lists`) | Merge Two Sorted Lists
 - `submission-0.java` | Time: `O(min(n, m))` (worst-case `O(n + m)`) | Space: `O(1)` | Iterative two-pointer merge using a single sentinel dummy node (`new ListNode(0)`) and `O(1)` tail splice once either list is exhausted. | `Data Structures & Algorithms/merge-two-sorted-linked-lists/submission-0.java`
 
 ##### LC 141 | NC unverified (NC 150 & 250 — `linked-list-cycle-detection`) | Linked List Cycle
 - `submission-0.java` | Time: `O(n)` | Space: `O(1)` | Floyd's Tortoise and Hare (`slow` moves 1 step, `fast` moves 2 steps) checking `slow == fast` reference equality. | `Data Structures & Algorithms/linked-list-cycle-detection/submission-0.java`
+
+##### LC 2 | NC unverified (NC 150 & 250 — `add-two-numbers`) | Add Two Numbers
+- `submission-0.java` | Time: `O(max(n, m))` | Space: `O(max(n, m))` output (`O(1)` aux) | Sentinel `dummy` head + carry simulation (`while (l1 != null || l2 != null || carry != 0)`), creating `new ListNode(sum % 10)` per digit of the reverse-order sum. | `Data Structures & Algorithms/add-two-numbers/submission-0.java`
+
+##### LC 445 | NC unverified (outside NC 150 — `add-two-numbers-ii`) | Add Two Numbers II
+- `submission-0.java` | Time: `O(n + m)` | Space: `O(n + m)` | Pushes `l1` and `l2` values onto two `Deque<Integer>` (`ArrayDeque`) stacks (`q1`, `q2`) to add least-significant-first; prepends nodes backward starting from an initially allocated `ListNode(0)` and returns `node.next` (leaving one extra leading dummy node per iteration). Boxed `Integer` elements add Java heap overhead. | `Data Structures & Algorithms/add-two-numbers-ii/submission-0.java`
+- `submission-1.java` | Time: `O(n + m)` | Space: `O(n + m)` | Same two-`ArrayDeque<Integer>` stack approach, simplified by initializing `ListNode head = null` and prepending `new ListNode(sum % 10)` directly (`!q1.isEmpty() || !q2.isEmpty()`), eliminating the extra unused dummy node from `submission-0.java`. | `Data Structures & Algorithms/add-two-numbers-ii/submission-1.java`
+
+##### LC 23 | NC unverified (NC 150 & 250 — `merge-k-sorted-linked-lists`) | Merge k Sorted Lists
+- `submission-2.java` | Time: `O(k * N)` | Space: `O(1)` aux | Sequential pairwise merge: folds `lists[1..k-1]` one by one into accumulator `y = lists[0]` using a dummy node `x` and `O(1)` tail splice (`N` = total nodes, `k = lists.length`; sequential merging takes `O(k * N)` worst-case vs. `O(N log k)` for min-heap or divide-and-conquer). Declares unused `ListNode curr = y;`. Note: `submission-0, 1` are absent. | `Data Structures & Algorithms/merge-k-sorted-linked-lists/submission-2.java`
 
 ---
 
@@ -195,11 +147,14 @@ Manage your sync preferences at [neetcode.io/profile/github](https://neetcode.io
 
 ### 4. Unmapped / Ambiguous
 
-- **NeetCode Q.no (`NC <num>`) across all 14 problems (`31` files):** `neetcode.io` identifies problems by URL slug and topic category rather than an official global `1..150` or `1..250` numeric Q.no, and community spreadsheets/trackers assign different sequential numbers. Accordingly, `NC <num>` is marked `unverified` everywhere rather than guessing numbers. All 14 problems are mapped to verified LeetCode problem numbers (`LC <num>`) and verified NeetCode list membership:
-  - **NeetCode 150 & NeetCode 250 (13 problems):** `buy-and-sell-crypto` (LC 121), `duplicate-integer` (LC 217), `find-duplicate-integer` (LC 287), `is-anagram` (LC 242), `is-palindrome` (LC 125), `linked-list-cycle-detection` (LC 141), `longest-substring-without-duplicates` (LC 3), `merge-intervals` (LC 56), `merge-two-sorted-linked-lists` (LC 21), `non-cyclical-number` (LC 202), `reverse-a-linked-list` (LC 206), `two-integer-sum` (LC 1), `validate-parentheses` (LC 20).
+- **NeetCode Q.no (`NC <num>`) across all 18 problems (`36` files):** `neetcode.io` identifies problems by URL slug and topic category rather than an official global `1..150` or `1..250` numeric Q.no, and community spreadsheets/trackers assign different sequential numbers. Accordingly, `NC <num>` is marked `unverified` everywhere rather than guessing numbers. All 18 problems are mapped to verified LeetCode problem numbers (`LC <num>`) and NeetCode list status:
+  - **NeetCode 150 & NeetCode 250 (15 problems):** `add-two-numbers` (LC 2), `buy-and-sell-crypto` (LC 121), `duplicate-integer` (LC 217), `find-duplicate-integer` (LC 287), `is-anagram` (LC 242), `is-palindrome` (LC 125), `linked-list-cycle-detection` (LC 141), `longest-substring-without-duplicates` (LC 3), `merge-intervals` (LC 56), `merge-k-sorted-linked-lists` (LC 23), `merge-two-sorted-linked-lists` (LC 21), `non-cyclical-number` (LC 202), `reverse-a-linked-list` (LC 206), `two-integer-sum` (LC 1), `validate-parentheses` (LC 20).
   - **NeetCode 250 only, not in NeetCode 150 (1 problem):** `contains-duplicate-ii` (LC 219).
-- **Missing submission indices:** `buy-and-sell-crypto/` has gaps (`submission-0`, `2`, `3`, `5` absent; only `1, 4, 6` exist).
-- **Ambiguous problem slug mappings:** None — all 14 folder slugs under `Data Structures & Algorithms/` map unambiguously to both NeetCode problem pages and LeetCode problems.
+  - **Outside NeetCode 150 / NC 250 membership unverified (2 problems):** `add-two-numbers-ii` (LC 445), `middle-of-the-linked-list` (LC 876).
+- **Missing submission indices:**
+  - `buy-and-sell-crypto/` has gaps (`submission-0, 2, 3, 5` absent; only `1, 4, 6` exist).
+  - `merge-k-sorted-linked-lists/` has gaps (`submission-0, 1` absent; only `2` exists).
+- **Ambiguous problem slug mappings:** None — all 18 folder slugs under `Data Structures & Algorithms/` map unambiguously to both NeetCode problem pages and LeetCode problems.
 
 ---
 
